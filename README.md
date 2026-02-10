@@ -213,6 +213,8 @@ For the GitHub Actions workflow to work correctly, you must set the following va
 1. **AWS_ACCESS_ID**: Your AWS access key ID.
 2. **AWS_ACCESS_KEY**: Your AWS secret access key.
 3. **EC2_INSTANCE**: The public IP address or DNS name of your EC2 instance.
+
+**Backend pipeline (Test → Build → Deploy to EC2):** The workflow `.github/workflows/pipeline.yml` runs on every push to a branch with an open Pull Request. For EC2 deployment you need secrets **EC2_INSTANCE** and **EC2_SSH_KEY** (full contents of the .pem file). Optionally set variables **EC2_USER** (default `ec2-user`) and **EC2_APP_PATH** (default `/home/ec2-user/app`). Full setup guide: [AWS and pipeline setup](docs/AWS-PIPELINE-SETUP.md).
 ### ⚠️ IMPORTANT: Development Workflow
 
 **Before creating a Pull Request, you should make sure that everything works correctly in your fork:**
@@ -470,6 +472,8 @@ Para que el flujo de trabajo de GitHub Actions funcione correctamente, debes con
 1. **AWS_ACCESS_ID**: Tu ID de clave de acceso de AWS.
 2. **AWS_ACCESS_KEY**: Tu clave de acceso secreta de AWS.
 3. **EC2_INSTANCE**: La dirección IP pública o el nombre DNS de tu instancia EC2.
+
+**Pipeline backend (Test → Build → Deploy EC2):** El workflow `.github/workflows/pipeline.yml` se dispara en cada push a una rama con Pull Request abierto. Para que el despliegue a EC2 funcione necesitas los secretos **EC2_INSTANCE** y **EC2_SSH_KEY** (contenido del archivo .pem). Opcionalmente puedes definir las variables **EC2_USER** (por defecto `ec2-user`) y **EC2_APP_PATH** (por defecto `/home/ec2-user/app`). Guía detallada: [Configuración AWS y pipeline](docs/AWS-PIPELINE-SETUP.md).
 ### ⚠️ IMPORTANTE: Flujo de Trabajo para el Desarrollo
 
 **Antes de crear un Pull Request, debes asegurarte de que todo funcione correctamente en tu fork:**
